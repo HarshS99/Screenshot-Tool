@@ -1,0 +1,7 @@
+flask
+flask-cors
+camel-ai[all]
+groq
+python-dotenv
+Pillow
+playwright

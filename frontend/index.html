@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📸 AI Screenshot Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-camera-retro"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>ScreenshotAI</h1>
+                    <span class="tagline">Capture • Analyze • Understand</span>
+                </div>
+            </div>
+            <div class="header-badges">
+                <span class="badge badge-groq"><i class="fas fa-bolt"></i> Powered by Groq</span>
+                <span class="badge badge-playwright"><i class="fas fa-browser"></i> Playwright</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-card glass-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h2>Enter Website URL</h2>
+                    </div>
+                    
+                    <div class="input-wrapper">
+                        <div class="input-group">
+                            <span class="input-prefix">https://</span>
+                            <input 
+                                type="text" 
+                                id="urlInput" 
+                                placeholder="example.com"
+                                autocomplete="off"
+                            >
+                            <button id="captureBtn" class="btn-capture">
+                                <span class="btn-content">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Capture</span>
+                                </span>
+                                <span class="btn-loader">
+                                    <i class="fas fa-circle-notch fa-spin"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="options-row">
+                        <label class="toggle-container">
+                            <input type="checkbox" id="fullPageCheck">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">
+                                <i class="fas fa-arrows-alt-v"></i>
+                                Full Page Screenshot
+                            </span>
+                        </label>
+                        
+                        <div class="quick-links">
+                            <span class="quick-label">Quick try:</span>
+                            <button class="quick-btn" data-url="google.com">Google</button>
+                            <button class="quick-btn" data-url="github.com">GitHub</button>
+                            <button class="quick-btn" data-url="apple.com">Apple</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading hidden">
+                <div class="loading-content">
+                    <div class="loading-spinner">
+                        <div class="spinner-ring"></div>
+                        <div class="spinner-ring"></div>
+                        <div class="spinner-ring"></div>
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3>Capturing Screenshot</h3>
+                    <p id="loadingText">Launching browser...</p>
+                    <div class="loading-progress">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <section id="resultSection" class="result-section hidden">
+                <div class="result-card glass-card">
+                    <div class="result-header">
+                        <div class="result-title">
+                            <div class="success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div>
+                                <h2>Screenshot Captured!</h2>
+                                <p class="result-url" id="capturedUrl"></p>
+                            </div>
+                        </div>
+                        <div class="result-meta">
+                            <span><i class="fas fa-clock"></i> <span id="capturedTime"></span></span>
+                        </div>
+                    </div>
+                    
+                    <div class="screenshot-container">
+                        <div class="screenshot-frame">
+                            <div class="browser-bar">
+                                <div class="browser-dots">
+                                    <span class="dot red"></span>
+                                    <span class="dot yellow"></span>
+                                    <span class="dot green"></span>
+                                </div>
+                                <div class="browser-url" id="browserUrl"></div>
+                            </div>
+                            <div class="screenshot-wrapper">
+                                <img id="screenshotImage" src="" alt="Screenshot">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="result-actions">
+                        <button id="downloadBtn" class="btn-action btn-download">
+                            <i class="fas fa-download"></i>
+                            <span>Download PNG</span>
+                        </button>
+                        <button id="analyzeBtn" class="btn-action btn-analyze">
+                            <i class="fas fa-brain"></i>
+                            <span>AI Analysis</span>
+                        </button>
+                        <button id="newCaptureBtn" class="btn-action btn-new">
+                            <i class="fas fa-redo"></i>
+                            <span>New Capture</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Analysis Section -->
+            <section id="analysisSection" class="analysis-section hidden">
+                <div class="analysis-card glass-card">
+                    <div class="card-header">
+                        <div class="card-icon gradient-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h2>AI Analysis</h2>
+                        <span class="ai-badge">
+                            <i class="fas fa-bolt"></i> Groq LLaMA 3.1
+                        </span>
+                    </div>
+                    <div id="analysisContent" class="analysis-content">
+                        <!-- Analysis will be inserted here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chat Section -->
+            <section id="chatSection" class="chat-section hidden">
+                <div class="chat-card glass-card">
+                    <div class="card-header">
+                        <div class="card-icon chat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h2>Ask AI About This Website</h2>
+                    </div>
+                    
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="chat-welcome">
+                            <div class="welcome-icon">
+                                <i class="fas fa-hand-sparkles"></i>
+                            </div>
+                            <h3>How can I help?</h3>
+                            <p>Ask me anything about this website!</p>
+                            <div class="suggested-questions">
+                                <button class="suggest-btn" data-question="What technologies might this website use?">
+                                    💻 Tech stack?
+                                </button>
+                                <button class="suggest-btn" data-question="How can I improve this website's SEO?">
+                                    🔍 SEO tips?
+                                </button>
+                                <button class="suggest-btn" data-question="Is this website mobile-friendly?">
+                                    📱 Mobile friendly?
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input 
+                            type="text" 
+                            id="chatInput" 
+                            placeholder="Type your question..."
+                        >
+                        <button id="sendChatBtn" class="btn-send">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with <i class="fas fa-heart"></i> using Flask, Playwright & Groq AI</p>
+            <div class="footer-links">
+                <a href="https://github.com/HarshS99" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fas fa-code"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
